@@ -17,4 +17,5 @@ public class Samochód {
         this.silnik = silnik;
         this.skrzynia = skrzynia;
     }
+    
 }

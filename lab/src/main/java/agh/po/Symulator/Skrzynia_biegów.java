@@ -5,17 +5,13 @@ public class Skrzynia_biegów extends Komponent{
     int iloscBiegow;
     Sprzęgło sprzęgło;
     void zwiększBieg(){
-        if (aktualnyBieg<iloscBiegow){
-            this.sprzęgło.wciśnij();
+        if (aktualnyBieg<iloscBiegow || sprzęgło.stanSprzęgła){
             this.aktualnyBieg += 1;
-            this.sprzęgło.zwolnij();
         }
     }
     void zmniejszBieg(){
-        if (aktualnyBieg>0){
-            this.sprzęgło.wciśnij();
+        if (aktualnyBieg>0 || sprzęgło.stanSprzęgła){
             this.aktualnyBieg -=1;
-            this.sprzęgło.zwolnij();
         }
     }
 
