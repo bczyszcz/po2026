@@ -2,10 +2,10 @@ package agh.po.Symulator;
 
 public class Sprzęgło extends Komponent{
     boolean stanSprzęgła;
-    void wciśnij(){
+    public void wciśnij(){
         this.stanSprzęgła = true;
     }
-    void zwolnij(){
+    public void zwolnij(){
         this.stanSprzęgła = false;
     }
 

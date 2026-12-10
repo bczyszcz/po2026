@@ -4,12 +4,12 @@ public class Skrzynia_biegów extends Komponent{
     int aktualnyBieg;
     int iloscBiegow;
     Sprzęgło sprzęgło;
-    void zwiększBieg(){
+    public void zwiększBieg(){
         if (aktualnyBieg<iloscBiegow || sprzęgło.stanSprzęgła){
             this.aktualnyBieg += 1;
         }
     }
-    void zmniejszBieg(){
+    public void zmniejszBieg(){
         if (aktualnyBieg>0 || sprzęgło.stanSprzęgła){
             this.aktualnyBieg -=1;
         }
@@ -20,4 +20,5 @@ public class Skrzynia_biegów extends Komponent{
         this.iloscBiegow = iloscBiegow;
         this.sprzęgło = sprzęgło;
     }
+    public double aktualnePrzelozenie;
 }

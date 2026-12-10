@@ -14,6 +14,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
+            fx:controller="agh.po.symulatorgui.SamochodController"
             prefWidth="1000"
             prefHeight="650">
 
@@ -23,8 +24,8 @@
             <Label text="Samochód:" style="-fx-font-weight: bold;"/>
             <ComboBox fx:id="samochodCombo" prefWidth="200"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="dodajNowyButton" text="Dodaj nowy"/>
-            <Button fx:id="usunButton" text="Usuń"/>
+            <Button fx:id="dodajSamochod" text="Dodaj nowy"/>
+            <Button fx:id="usunSamochod" text="Usuń"/>
         </HBox>
     </top>
 
@@ -37,25 +38,24 @@
                 <VBox spacing="6" style="-fx-padding: 8;">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Model" prefWidth="110"/>
-                        <TextField fx:id="modelField" prefWidth="140"/>
+                        <TextField fx:id="model" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Nr rejestracyjny" prefWidth="110"/>
-                        <TextField fx:id="nrRejestracyjnyField" prefWidth="140"/>
+                        <TextField fx:id="nrRejestracyjny" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Waga" prefWidth="110"/>
-                        <TextField fx:id="wagaSamochoduField" prefWidth="140"/>
+                        <TextField fx:id="wagaSamochodu" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Prędkość" prefWidth="110"/>
-                        <TextField fx:id="predkoscField" prefWidth="140"/>
+                        <TextField fx:id="predkoscField" editable="false" prefWidth="140"/>
                     </HBox>
 
                     <HBox spacing="6" alignment="CENTER_LEFT" style="-fx-padding: 6 0 0 0;">
-                        <Button fx:id="wlaczButton" text="Włącz" prefWidth="70"/>
-                        <Button fx:id="wylaczButton" text="Wyłącz" prefWidth="70"/>
-                        <Button fx:id="buttonPlaceholder" text="Button" prefWidth="70"/>
+                        <Button fx:id="wlaczSamochod" text="Włącz" onAction="#wlaczSamochod" prefWidth="70"/>
+                        <Button fx:id="wylaczSamochod" text="Wyłącz" onAction="#wylaczSamochod" prefWidth="70"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -65,24 +65,24 @@
                 <VBox spacing="6" style="-fx-padding: 8;">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Nazwa" prefWidth="110"/>
-                        <TextField fx:id="nazwaSkrzyniField" prefWidth="140"/>
+                        <TextField fx:id="nazwaSkrzyni" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Cena" prefWidth="110"/>
-                        <TextField fx:id="cenaSkrzyniField" prefWidth="140"/>
+                        <TextField fx:id="cenaSkrzyni" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Waga" prefWidth="110"/>
-                        <TextField fx:id="wagaSkrzyniField" prefWidth="140"/>
+                        <TextField fx:id="wagaSkrzyni" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Bieg" prefWidth="110"/>
-                        <TextField fx:id="biegField" prefWidth="140"/>
+                        <TextField fx:id="bieg" editable="false" prefWidth="140"/>
                     </HBox>
 
                     <HBox spacing="6" alignment="CENTER_LEFT" style="-fx-padding: 4 0 0 0;">
-                        <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg"/>
-                        <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg"/>
+                        <Button fx:id="zwiekszBieg" onAction="#zwiekszBieg" text="Zwiększ bieg"/>
+                        <Button fx:id="zmniejszBieg" onAction="#zmniejszBieg" text="Zmniejsz bieg"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -92,24 +92,24 @@
                 <VBox spacing="6" style="-fx-padding: 8;">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Nazwa" prefWidth="110"/>
-                        <TextField fx:id="nazwaSilnikaField" prefWidth="140"/>
+                        <TextField fx:id="nazwaSilnika"  editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Cena" prefWidth="110"/>
-                        <TextField fx:id="cenaSilnikaField" prefWidth="140"/>
+                        <TextField fx:id="cenaSilnika" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Waga" prefWidth="110"/>
-                        <TextField fx:id="wagaSilnikaField" prefWidth="140"/>
+                        <TextField fx:id="wagaSilnika" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Obroty" prefWidth="110"/>
-                        <TextField fx:id="obrotyField" prefWidth="140"/>
+                        <TextField fx:id="obroty" editable="false" prefWidth="140"/>
                     </HBox>
 
                     <HBox spacing="6" alignment="CENTER_LEFT" style="-fx-padding: 4 0 0 0;">
-                        <Button fx:id="dodajGazuButton" text="Dodaj gazu"/>
-                        <Button fx:id="ujmijGazuButton" text="Ujmij gazu"/>
+                        <Button fx:id="dodajGazu" onAction="#dodajGazu" text="Dodaj gazu"/>
+                        <Button fx:id="ujmijGazu" onAction="#ujmijGazu" text="Ujmij gazu"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -119,24 +119,24 @@
                 <VBox spacing="6" style="-fx-padding: 8;">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Nazwa" prefWidth="110"/>
-                        <TextField fx:id="nazwaSprzeglaField" prefWidth="140"/>
+                        <TextField fx:id="nazwaSprzegla" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Cena" prefWidth="110"/>
-                        <TextField fx:id="cenaSprzeglaField" prefWidth="140"/>
+                        <TextField fx:id="cenaSprzegla" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Waga" prefWidth="110"/>
-                        <TextField fx:id="wagaSprzeglaField" prefWidth="140"/>
+                        <TextField fx:id="wagaSprzegla" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Stan" prefWidth="110"/>
-                        <TextField fx:id="stanSprzeglaField" prefWidth="140"/>
+                        <TextField fx:id="stanSprzegla" editable="false" prefWidth="140"/>
                     </HBox>
 
                     <HBox spacing="6" alignment="CENTER_LEFT" style="-fx-padding: 4 0 0 0;">
-                        <Button fx:id="nacisnijButton" text="Naciśnij"/>
-                        <Button fx:id="zwolnijButton" text="Zwolnij"/>
+                        <Button fx:id="nacisnijSprzeglo" onAction="#nacisnijSprzeglo" text="Naciśnij"/>
+                        <Button fx:id="zwolnijSprzeglo" onAction="#zwolnijSprzeglo" text="Zwolnij"/>
                     </HBox>
                 </VBox>
             </TitledPane>

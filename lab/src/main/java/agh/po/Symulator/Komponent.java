@@ -1,14 +1,21 @@
 package agh.po.Symulator;
 
 public class Komponent {
-    String producent;
-    String model;
+    String nazwa;
+    double waga;
+    double cena;
 
-    public String getProducent() {
-        return producent;
+
+
+    public String getNazwa() {
+        return nazwa;
     }
 
-    public String getModel() {
-        return model;
+    public double getWaga() {
+        return waga;
+    }
+
+    public double getCena() {
+        return cena;
     }
 }
