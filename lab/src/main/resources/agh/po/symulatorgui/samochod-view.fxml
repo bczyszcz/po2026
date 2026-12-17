@@ -38,7 +38,7 @@
                 <VBox spacing="6" style="-fx-padding: 8;">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Model" prefWidth="110"/>
-                        <TextField fx:id="model" editable="false" prefWidth="140"/>
+                        <TextField fx:id="modelTextField" editable="false" prefWidth="140"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Nr rejestracyjny" prefWidth="110"/>

@@ -13,6 +13,7 @@ public class Skrzynia_biegów extends Komponent{
         if (aktualnyBieg>0 || sprzęgło.stanSprzęgła){
             this.aktualnyBieg -=1;
         }
+
     }
 
     public Skrzynia_biegów(int aktualnyBieg, int iloscBiegow, Sprzęgło sprzęgło) {
@@ -20,5 +21,6 @@ public class Skrzynia_biegów extends Komponent{
         this.iloscBiegow = iloscBiegow;
         this.sprzęgło = sprzęgło;
     }
-    public double aktualnePrzelozenie;
+    double aktualnePrzelozenie;
+
 }

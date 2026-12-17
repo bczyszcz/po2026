@@ -1,19 +1,22 @@
 package agh.po.symulatorgui;
 
-import agh.po.Symulator.Samochód;
-import agh.po.Symulator.Silnik;
-import agh.po.Symulator.Skrzynia_biegów;
-import agh.po.Symulator.Sprzęgło;
+import agh.po.Symulator.*;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 
-public class SamochodController {
+import java.awt.*;
+
+public class SamochodController implements SamochodListener {
     public ComboBox samochodCombo;
     public Button dodajSamochod;
     public Button usunSamochod;
     public TitledPane samochodPane;
-    public TextField model;
+    public TextField modelTextField;
     public TextField nrRejestracyjny;
     public TextField wagaSamochodu;
     public TextField predkoscField;
@@ -77,5 +80,26 @@ public class SamochodController {
 
     public void zwolnijSprzeglo() {
         sprzęgło.zwolnij();
+    }
+    private void refresh(){
+        modelTextField.setText(samochód.getModel());
+    }
+    @FXML
+    public void initialize(){
+        refresh();
+    }
+    @Override
+    public void update() {
+        refresh();
+    }
+    private void ustawAktywny(Samochód nowy){
+        if (samochód != null){
+            samochód.removeListener(this);
+            samochód = nowy;
+        }
+        if (samochód != null){
+            samochód.addListener(this);
+            refresh();
+        }
     }
 }
