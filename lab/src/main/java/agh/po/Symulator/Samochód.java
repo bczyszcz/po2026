@@ -36,6 +36,11 @@ public class Samochód {
         return predkosc;
     }
 
+    public String getNrRejest() {
+        return nrRejest;
+    }
+
+
     private final List<SamochodListener> listeners = new ArrayList<>();
 
 

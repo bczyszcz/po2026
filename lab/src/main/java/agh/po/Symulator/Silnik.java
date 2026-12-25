@@ -3,6 +3,7 @@ package agh.po.Symulator;
 public class Silnik extends Komponent{
     int maxObroty;
     int obroty;
+    Komponent komponent;
     public void uruchom(){
         this.obroty = 1000;
     }

@@ -83,6 +83,7 @@ public class SamochodController implements SamochodListener {
     }
     private void refresh(){
         modelTextField.setText(samochód.getModel());
+        nrRejestracyjny.setText(samochód.getNrRejest());
     }
     @FXML
     public void initialize(){
