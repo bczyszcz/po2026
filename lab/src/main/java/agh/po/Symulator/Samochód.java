@@ -6,6 +6,11 @@ import java.util.List;
 public class Samochód {
     Silnik silnik;
     Skrzynia_biegów skrzynia;
+    boolean stabWlaczenia;
+    String nrRejest;
+    String model;
+    double predkoscMax;
+    Pozycja aktualnaPozycja;
     public void włącz(){
         this.skrzynia.sprzęgło.wciśnij();
         this.skrzynia.aktualnyBieg = 0;
@@ -22,16 +27,12 @@ public class Samochód {
         this.silnik = silnik;
         this.skrzynia = skrzynia;
     }
-    boolean stabWlaczenia;
-    String nrRejest;
-    String model;
-    double predkoscMax;
 
     public String getModel() {
         return model;
     }
     public double getAktPredkosc(){
-        double predkosc = 4*silnik.obroty*skrzynia.aktualnePrzelozenie;
+        double predkosc = 4*silnik.obroty*skrzynia.getAktualnePrzelozenie();
         return predkosc;
     }
 
@@ -60,6 +61,14 @@ public class Samochód {
     }
     public void zwolnijSprzeglo(){
         this.skrzynia.sprzęgło.zwolnij();
+        notifyListeners();
+    }
+    public void zwiekszObroty(){
+        this.silnik.zwiekszObroty();
+        notifyListeners();
+    }
+    public void zmiejszObroty(){
+        this.silnik.zmiejszObroty();
         notifyListeners();
     }
 
