@@ -13,5 +13,6 @@ public class Main {
         System.out.println(samochód.silnik.obroty);
         System.out.println(samochód.skrzynia.aktualnyBieg);
         System.out.println(samochód.skrzynia.sprzęgło.isStanSprzęgła());
+        System.out.println(samochód.skrzynia.getCena());
     }
 }
