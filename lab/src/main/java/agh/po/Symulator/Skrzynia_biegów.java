@@ -47,4 +47,5 @@ public class Skrzynia_biegów extends Komponent{
     public int getAktualnyBieg() {
         return aktualnyBieg;
     }
+
 }

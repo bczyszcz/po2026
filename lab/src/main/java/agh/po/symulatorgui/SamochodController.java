@@ -59,31 +59,45 @@ public class SamochodController implements SamochodListener {
     }
 
     public void zmniejszBieg() {
-        skrzynia.zmniejszBieg();
+        samochód.zmiejszBieg();
     }
 
     public void zwiekszBieg() {
-        skrzynia.zwiększBieg();
+        samochód.zwiekszBieg();
     }
 
     public void ujmijGazu() {
-        silnik.zmiejszObroty();
+        samochód.zmiejszObroty();
     }
 
     public void dodajGazu() {
-        silnik.zwiekszObroty();
+        samochód.zwiekszObroty();
     }
 
     public void nacisnijSprzeglo() {
-        sprzęgło.wciśnij();
+        samochód.wciscnijSprzeglo();
     }
 
     public void zwolnijSprzeglo() {
-        sprzęgło.zwolnij();
+        samochód.zwolnijSprzeglo();
     }
     private void refresh(){
         modelTextField.setText(samochód.getModel());
         nrRejestracyjny.setText(samochód.getNrRejest());
+        //wagaSamochodu.setText();
+        predkoscField.setText(Double.toString(samochód.getAktPredkosc()));
+        //nazwaSkrzyni.setText(samochód.);
+        //cenaSkrzyni.setText();
+        //wagaSkrzyni.setText();
+        bieg.setText(Integer.toString(skrzynia.getAktualnyBieg()));
+        //nazwaSilnika.setText();
+        //cenaSilnika.setText();
+        //wagaSilnika.setText();
+        obroty.setText(Integer.toString(silnik.getObroty()));
+        //nazwaSprzegla.setText();
+        //cenaSprzegla.setText();
+        //wagaSprzegla.setText();
+        stanSprzegla.setText(sprzęgło.isStanSprzęgła());
     }
     @FXML
     public void initialize(){

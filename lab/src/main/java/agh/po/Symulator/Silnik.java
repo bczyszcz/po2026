@@ -32,4 +32,8 @@ public class Silnik extends Komponent{
         this.maxObroty = maxObroty;
         this.obroty = obroty;
     }
+
+    public int getObroty() {
+        return obroty;
+    }
 }
